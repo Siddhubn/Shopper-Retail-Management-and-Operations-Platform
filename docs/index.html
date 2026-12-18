@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopper — Mall administrator records</title>
+  <meta name="description" content="Shopper is a Spring Boot prototype. It creates, lists, updates, and deletes mall administrator records in a local PostgreSQL database.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/Shopper-Retail-Management-and-Operations-Platform/">
+  <meta property="og:title" content="Shopper">
+  <meta property="og:description" content="Shopper is a Spring Boot prototype. It creates, lists, updates, and deletes mall administrator records in a local PostgreSQL database.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/Shopper-Retail-Management-and-Operations-Platform/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">Shopper</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Java 17 · Spring Boot 3.5.6</p>
+          <h1 id="content" tabindex="-1">Shopper</h1>
+          <p class="tagline">Create, list, update, and delete mall administrator records stored in PostgreSQL.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>Java 17</li>
+            <li>Spring Boot 3.5.6</li>
+            <li>Spring Web</li>
+            <li>Spring Data JPA</li>
+            <li>PostgreSQL</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/Shopper-Retail-Management-and-Operations-Platform">View on GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <path d="M24 70 80 28l56 42" stroke="#e10600" stroke-width="3"/>
+            <rect x="36" y="70" width="88" height="66" stroke="#ffffff" stroke-width="3"/>
+            <rect x="70" y="98" width="20" height="38" stroke="#ffffff" stroke-width="3"/>
+            <rect x="48" y="84" width="16" height="14" stroke="#e10600" stroke-width="3"/>
+            <rect x="96" y="84" width="16" height="14" stroke="#e10600" stroke-width="3"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Table</dt>
+              <dd>Malladmin</dd>
+            </div>
+            <div>
+              <dt>Port</dt>
+              <dd>8080</dd>
+            </div>
+            <div>
+              <dt>Fields</dt>
+              <dd>id, name, password, phonenumber</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>Shopper is a Spring Boot prototype for mall administrator records. The only entity is <code>Malladmin</code>, in <code>src/main/java/com/example/Shopper/entity/Malladmin.java</code>. Hibernate maps it to a table named <code>Malladmin</code>. A row has <code>id</code> (a long), <code>name</code>, <code>password</code>, and <code>phonenumber</code>. The id field has no <code>@GeneratedValue</code>, so the client sends the id.</p>
+          <p><code>MalladminController</code> handles the HTTP routes. <code>MalladminService</code> runs the record operations. <code>MalladminRepo</code> extends <code>JpaRepository</code> and saves the rows. <code>ShopperApplication</code> starts the process.</p>
+          <p>There is no login. <code>pom.xml</code> does not depend on Spring Security. <code>GET /getadmin</code> returns every row as JSON, and that JSON includes <code>password</code>. The README says to use fictional records and keep the service off public networks.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>List</h3>
+            <p><code>GET /getadmin</code> returns every <code>Malladmin</code> row from <code>findAll</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Create</h3>
+            <p><code>POST /addadmin</code> takes a JSON body, saves it, and returns the saved row.</p>
+          </article>
+          <article class="card">
+            <h3>Update</h3>
+            <p><code>PUT /updateadmin</code> reads the id from the body. A missing row gets HTTP 404 and the text <code>Item with ID </code> plus that id plus <code> not found.</code></p>
+          </article>
+          <article class="card">
+            <h3>Delete</h3>
+            <p><code>DELETE /deleteadmin/{aid}</code> deletes the id in the path. The method returns no body.</p>
+          </article>
+          <article class="card">
+            <h3>Schema at startup</h3>
+            <p><code>spring.jpa.hibernate.ddl-auto</code> is <code>update</code>, so Hibernate updates the table when the app starts. <code>show-sql</code> is <code>true</code>. The dialect is <code>org.hibernate.dialect.PostgreSQLDialect</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Plain password</h3>
+            <p>The password column is a <code>String</code>. Nothing hashes it before <code>save</code>, and the list route sends it back.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You run this on your own machine, against PostgreSQL. The README calls it a local learning project. The repository name covers retail operations. The code under <code>src/</code> only stores <code>Malladmin</code> rows. There are no shop, product, or order types.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>A local shopper database</h3>
+            <p>The datasource URL in <code>application.properties</code>, and the example in the README, is <code>jdbc:postgresql://localhost:5432/shopper</code>.</p>
+          </article>
+          <article class="card">
+            <h3>HTTP on port 8080</h3>
+            <p>The properties file does not set <code>server.port</code>. Spring Boot listens on 8080, which matches the README.</p>
+          </article>
+          <article class="card">
+            <h3>The context test</h3>
+            <p><code>ShopperApplicationTests</code> is a <code>@SpringBootTest</code>. Its only test method is <code>contextLoads</code>. There is no <code>src/test/resources</code> file.</p>
+          </article>
+          <article class="card">
+            <h3>Not a public console</h3>
+            <p>The README says this is not an authenticated admin console. The four routes do not check who is calling.</p>
+          </article>
+        </div>
+        <p class="prose">Use fictional records. A password you post is stored as text and comes back from <code>GET /getadmin</code>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>JDK 17. <code>pom.xml</code> sets <code>java.version</code> to 17.</li>
+            <li>PostgreSQL that the datasource can open. The app updates the schema at startup, so the database has to be up first.</li>
+            <li>The Maven Wrapper shipped in the repo. <code>.mvn/wrapper/maven-wrapper.properties</code> downloads Apache Maven 3.9.11. You do not need a separate Maven install to use <code>mvnw</code>.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone and start</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-run" aria-label="Copy start commands">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-run">git clone https://github.com/Siddhubn/Shopper-Retail-Management-and-Operations-Platform.git
+cd Shopper-Retail-Management-and-Operations-Platform
+sh mvnw spring-boot:run</code></pre>
+        </div>
+        <p>On Windows, start with <code>mvnw.cmd spring-boot:run</code> from the same folder. That is the command in the README.</p>
+
+        <h3>Environment variables</h3>
+        <p>The README says to create a disposable database and a local role, then set the three variables below. <code>src/main/resources/application.properties</code> already sets <code>spring.datasource.url</code>, <code>spring.datasource.username</code>, and <code>spring.datasource.password</code>. Spring Boot uses an environment variable over the matching property when both are set. If a variable is unset, the file value is used. This page does not repeat the username or password from that file. No Java class reads the environment itself, and the repo has no <code>.env</code> file.</p>
+        <dl class="env-list">
+          <div>
+            <dt>SPRING_DATASOURCE_URL</dt>
+            <dd>Optional override of <code>spring.datasource.url</code>. The file and the README example both use <code>jdbc:postgresql://localhost:5432/shopper</code>.</dd>
+          </div>
+          <div>
+            <dt>SPRING_DATASOURCE_USERNAME</dt>
+            <dd>Optional override of <code>spring.datasource.username</code>. The properties file sets one. The README says to use your local database role.</dd>
+          </div>
+          <div>
+            <dt>SPRING_DATASOURCE_PASSWORD</dt>
+            <dd>Optional override of <code>spring.datasource.password</code>. The properties file sets one. The README says to use that role’s local password.</dd>
+          </div>
+        </dl>
+        <p><code>spring.application.name</code> is <code>Shopper</code>. No other environment variable is named in the repo.</p>
+        <p>Then open:</p>
+        <ul class="route-list">
+          <li><code>http://localhost:8080/getadmin</code> list records</li>
+          <li><code>http://localhost:8080/addadmin</code> create, POST</li>
+          <li><code>http://localhost:8080/updateadmin</code> update, PUT</li>
+          <li><code>http://localhost:8080/deleteadmin/{aid}</code> delete, DELETE</li>
+        </ul>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">JSON body</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-body" aria-label="Copy JSON body">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-body">{
+  "id": 1,
+  "name": "Example Admin",
+  "password": "example-only",
+  "phonenumber": 5550100
+}</code></pre>
+        </div>
+        <p><code>POST /addadmin</code> and <code>PUT /updateadmin</code> use this shape. <code>id</code> and <code>phonenumber</code> are numbers, matching the <code>long</code> fields. <code>DELETE /deleteadmin/{aid}</code> does not read a body. The path variable <code>aid</code> is an <code>int</code>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>Java 17</strong>
+            <p><code>java.version</code> in <code>pom.xml</code>. The entry point is <code>com.example.Shopper.ShopperApplication</code>.</p>
+          </li>
+          <li>
+            <strong>Spring Boot 3.5.6</strong>
+            <p>Parent <code>spring-boot-starter-parent</code> version 3.5.6. Artifact <code>Shopper</code>, version <code>0.0.1-SNAPSHOT</code>.</p>
+          </li>
+          <li>
+            <strong>Spring Web</strong>
+            <p><code>spring-boot-starter-web</code>. <code>MalladminController</code> is a <code>@RestController</code> with four mappings.</p>
+          </li>
+          <li>
+            <strong>Spring Data JPA</strong>
+            <p><code>spring-boot-starter-data-jpa</code>. <code>MalladminRepo</code> extends <code>JpaRepository&lt;Malladmin, Integer&gt;</code>. The entity uses <code>jakarta.persistence</code>.</p>
+          </li>
+          <li>
+            <strong>PostgreSQL</strong>
+            <p><code>org.postgresql:postgresql</code> with runtime scope. The Hibernate dialect in the properties file is <code>org.hibernate.dialect.PostgreSQLDialect</code>.</p>
+          </li>
+          <li>
+            <strong>Spring JDBC</strong>
+            <p><code>spring-boot-starter-jdbc</code> is declared in <code>pom.xml</code>. No class under <code>src/main/java</code> imports JDBC.</p>
+          </li>
+          <li>
+            <strong>Maven Wrapper 3.3.4</strong>
+            <p><code>mvnw</code> and <code>mvnw.cmd</code>. The wrapper properties file points at Apache Maven 3.9.11.</p>
+          </li>
+          <li>
+            <strong>spring-boot-starter-test</strong>
+            <p>Test scope. <code>ShopperApplicationTests.contextLoads</code> is the only test.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already visible in the code and the docs, not a new product plan.</p>
+        </div>
+        <ol class="steps">
+          <li>Make <code>MalladminRepo</code> a <code>JpaRepository&lt;Malladmin, Long&gt;</code> so it matches <code>Malladmin.id</code>. The repository id type is <code>Integer</code> today. <code>deleteadmin</code> takes an <code>int</code>, <code>existsById</code> takes an <code>Integer</code>, and <code>UpdateItem</code> calls <code>findById((int) itemid)</code>. The casts drop any id that does not fit in an int.</li>
+          <li>Change <code>UpdateItem</code> so the loaded row is the one that gets saved, or stop loading it. The method finds the row, calls <code>setId</code> on that copy, then returns <code>marepo.save(admin)</code> with the request object. The loaded copy is never saved. Fields left out of the JSON stay at Java defaults and are written with the row.</li>
+          <li>Stop returning <code>password</code> from <code>GET /getadmin</code>, and stop storing it as plain text. The entity has no <code>@JsonIgnore</code>, and <code>pom.xml</code> has no Spring Security dependency.</li>
+          <li>Take the datasource username and password out of <code>src/main/resources/application.properties</code>. The README already says to set <code>SPRING_DATASOURCE_USERNAME</code> and <code>SPRING_DATASOURCE_PASSWORD</code>. The file still contains both. This page does not repeat them.</li>
+          <li>Give <code>ShopperApplicationTests</code> its own database settings. The test is <code>@SpringBootTest</code> with <code>contextLoads</code> and no <code>src/test/resources</code>, so it boots with the PostgreSQL settings in <code>application.properties</code>.</li>
+          <li>Drop the direct <code>spring-boot-starter-jdbc</code> dependency, or use it. No class under <code>src/main/java</code> imports <code>JdbcTemplate</code> or <code>java.sql</code>. The JPA starter already brings JDBC in.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>

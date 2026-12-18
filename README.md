@@ -1,5 +1,7 @@
 # Shopper | Retail Operations API
 
+**Live site:** https://siddhubn.github.io/Shopper-Retail-Management-and-Operations-Platform/
+
 A Spring Boot prototype for creating, listing, updating, and deleting mall administrator records. It uses Java 17, Spring Web, Spring Data JPA, and PostgreSQL. The controller handles HTTP requests, the service handles record operations, and the repository persists them.
 
 ## Run locally
